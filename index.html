@@ -1,501 +1,1257 @@
 <!DOCTYPE html>
 
 <html lang="en">
-<head>
+  <head>
 
-<!-- Google AdSense -->
-<meta content="ca-pub-7963880628277539" name="google-adsense-account"/>
-<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7963880628277539"></script>
+    <!-- Google AdSense -->
+    <meta content="ca-pub-7963880628277539" name="google-adsense-account" />
+    <script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7963880628277539"></script>
 
-<!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-PGR4Y0TVNP"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-PGR4Y0TVNP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
 
-  gtag('config', 'G-PGR4Y0TVNP');
-</script>
-
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>Omkar Kadam: Subdomains</title>
-<meta content="Sixteen small sites by Omkar Kadam, from an idea vault and pregnancy and fitness guides to Mumbai local trains." name="description"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&amp;family=Instrument+Sans:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<style>
-:root{
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#1a1124; --bg2:#231733; --ink:#f1ecf7; --mute:#a99bbd; --line:#38294c; --gold:#e9b95a; --hover:#2a1c3d;
-  --serif:'Fraunces',Georgia,'Times New Roman',serif;
-  --sans:'Instrument Sans','Helvetica Neue',Arial,sans-serif;
-}
-@media (prefers-color-scheme:light){
-  :root:not([data-theme="dark"]){--bg:#f4f1f8;--bg2:#ebe5f3;--ink:#241733;--mute:#6b5a80;--line:#d6cce3;--gold:#9a6a05;--hover:#e8e0f1}
-}
-:root[data-theme="light"]{--bg:#f4f1f8;--bg2:#ebe5f3;--ink:#241733;--mute:#6b5a80;--line:#d6cce3;--gold:#9a6a05;--hover:#e8e0f1}
-:root[data-theme="dark"]{--bg:#1a1124;--bg2:#231733;--ink:#f1ecf7;--mute:#a99bbd;--line:#38294c;--gold:#e9b95a;--hover:#2a1c3d}
-html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-.music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--gold);display:grid;place-items:center;cursor:pointer;padding:0;transition:background .25s,transform .25s}
-.music:hover{background:var(--hover);transform:scale(1.06)}
-.music:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.music svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.music .w{display:none}
-.music.on .w{display:inline}
-.music.on .x{display:none}
-.music:not(.on)::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--gold);animation:ping 2.6s ease-out infinite;pointer-events:none}
-@keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(1.7);opacity:0}}
-@media (prefers-reduced-motion:reduce){.music:not(.on)::after{animation:none;display:none}.music{transition:none}}
-#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
-
-header{padding:clamp(22px,4vw,42px) 0 clamp(14px,2.5vw,22px);text-align:center}
-.name{font-family:var(--serif);font-weight:300;font-size:clamp(23px,3.6vw,42px);line-height:1;letter-spacing:-.025em;margin:0;font-variation-settings:'opsz' 144;display:flex;align-items:baseline;justify-content:center;gap:.35em;flex-wrap:wrap}
-.name .xplorer{font-family:var(--sans);font-size:clamp(11px,1.4vw,14px);font-weight:400;letter-spacing:.02em;color:var(--mute);font-style:normal}
-.name .xplorer .subdomain{color:var(--gold)}
-.name span{display:inline-block;overflow:hidden;vertical-align:top;padding-right:.05em}
-.name span:first-child{margin-right:.22em}
-.name span i{display:block;font-style:normal;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
-.name span:nth-child(2) i{animation-delay:.12s;color:var(--gold);font-style:italic;font-weight:300}
-@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
-.lede{max-width:46ch;margin:clamp(8px,1.4vw,12px) auto 0;color:var(--mute);font-size:15px}
-.header-line{display:flex;align-items:baseline;justify-content:space-between;gap:16px;white-space:nowrap}
-.header-line .name{justify-content:flex-start;flex-wrap:nowrap}
-.section-controls{text-align:right;margin:0;font-size:11px;color:var(--mute);flex:none}
-@media (max-width:420px){.header-line{gap:8px}.name .xplorer{font-size:11px}.section-controls{font-size:10px}.section-controls button{padding-left:2px;padding-right:2px}}
-.section-controls button{font:inherit;color:inherit;background:none;border:0;padding:2px 4px;cursor:pointer}
-.section-controls button:hover{color:var(--gold)}
-.section-controls .sep{opacity:.55}
-
-.group{margin-top:clamp(10px,1.5vw,16px)}
-.group h2{font-family:var(--serif);font-weight:400;font-size:17px;margin:0 0 6px;color:var(--gold);display:flex;align-items:baseline;gap:14px}
-.group h2{cursor:pointer;user-select:none}
-.group h2::after{content:"+";margin-left:auto;font-family:var(--sans);font-size:18px;font-weight:500;color:var(--mute);transition:transform .55s cubic-bezier(.16,1,.3,1),color .35s ease}
-.group.open h2::after{content:"−";transform:rotate(180deg);color:var(--gold)}
-.group .list{display:block;overflow:hidden;height:0;opacity:0;transform:translateY(-2px);transform-origin:top;transition:height .62s cubic-bezier(.22,1,.36,1),opacity .34s ease,transform .5s cubic-bezier(.22,1,.36,1);will-change:height,opacity,transform}
-.group.open .list{opacity:1;transform:translateY(0)}
-.group h2 small{font-family:var(--sans);font-size:14px;color:var(--mute);font-weight:400}
-.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);counter-reset:sr}
-.list li{border-bottom:1px solid var(--line);counter-increment:sr}
-.row{display:grid;grid-template-columns:34px minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:4px 24px;align-items:center;padding:clamp(7px,1vw,10px) clamp(4px,1vw,10px);transition:background .25s,padding .25s}
-
-.row::before{content:counter(sr) '.';color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums;text-align:right;padding-right:4px}
-.row:hover{background:var(--hover);padding-left:clamp(10px,1.6vw,18px)}
-.title{font-family:var(--serif);font-weight:400;font-size:clamp(17px,1.9vw,21px);line-height:1.1;letter-spacing:-.01em}
-.desc{color:var(--mute);margin:0;max-width:44ch;font-size:13px;line-height:1.35}
-.host{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--ink);white-space:nowrap}
-.host b{font-weight:500;color:var(--gold)}
-.host svg{width:16px;height:16px;flex:none;transition:transform .25s;color:var(--gold)}
-.row:hover .host svg{transform:translate(3px,-3px)}
-
-footer{margin-top:clamp(20px,3vw,32px);padding:12px 0 20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer a{color:var(--ink);border-bottom:1px solid var(--gold)}
-
-@media (max-width:760px){
-  .row{grid-template-columns:28px 1fr;gap:4px 8px}.row::before{grid-row:1 / span 3;align-self:start;padding-top:3px}.row .title,.row .desc,.row .host{grid-column:2}
-  .host{margin-top:6px}
-}
-@media (prefers-reduced-motion:reduce){
-  .name span i{animation:none}
-  .row,.host svg,.group .list,.group h2::after{transition:none}
-}
-
-.group h2 small{font-size:11px;line-height:1.25;white-space:normal;}
-</style>
-</head>
-<body>
-<canvas aria-hidden="true" id="stars"></canvas>
-<button aria-label="Play ambient music" aria-pressed="false" class="music" id="music" title="Play ambient music" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path class="w" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"></path><path class="x" d="M16 9l5 6M21 9l-5 6"></path></svg></button>
-<div class="wrap">
-<header>
-<div class="header-line"><h1 class="name"><small class="xplorer">Xplore <span class="subdomain">Subdomain</span></small></h1><div class="section-controls" aria-label="Section controls"><button type="button" id="collapseAll">Collapse All</button><span class="sep"> / </span><button type="button" id="expandAll">Expand All</button></div></div>
-</header>
-
-<main>
-<section aria-labelledby="g0" class="group open">
-<h2 id="g0">1. Imagine. Innovate. Invest.  <small>2 sites ( Idea | Support )</small></h2>
-<ul class="list">
-<li><a class="row" href="https://idea.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Idea Vault</span><p class="desc">A vault for ideas worth building, from the first spark to something worth backing.</p><span class="host"><b>idea</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://support.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Support</span><p class="desc">Support Omkar's ideas, projects and creative work.</p><span class="host"><b>support</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-</ul>
-</section>
-<section aria-labelledby="g1" class="group open">
-<h2 id="g1">2. Body and Wellbeing  <small>4 sites ( Food | Fitness | Dhyan | Yoga )</small></h2>
-<ul class="list">
-<li><a class="row" href="https://food.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Essential Foods List</span><p class="desc">The everyday foods worth keeping in your kitchen, and why each one earns its place.</p><span class="host"><b>food</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://fitness.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Fitness Guide</span><p class="desc">Simple routines and habits to build strength and stamina, whatever your starting point.</p><span class="host"><b>fitness</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://dhyan.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Meditate</span><p class="desc">A quiet space to sit, breathe and settle your mind. Dhyan, in a few minutes a day.</p><span class="host"><b>dhyan</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://yoga.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Yoga</span><p class="desc">Explore yoga from its traditional roots to modern practice.</p><span class="host"><b>yoga</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-</ul>
-</section>
-<section aria-labelledby="g7" class="group open">
-<h2 id="g7">3. Pregnancy Guide  <small>1 site ( Pregnancy )</small></h2>
-<ul class="list">
-<li><a class="row" href="https://pregnancy.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Pregnancy Guide</span><p class="desc">A calm, clear companion for expecting parents, from the first weeks to the first days at home.</p><span class="host"><b>pregnancy</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-</ul>
-</section>
-<section aria-labelledby="g6" class="group open">
-<h2 id="g6">4. Relax, Rejuvenate, Refresh <small>3 sites ( Massage | Song | Studios )</small></h2>
-<ul class="list">
-<li><a class="row" href="https://massage.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Massages</span><p class="desc">Massage and recovery, for when your body needs to slow down and reset.</p><span class="host"><b>massage</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://song.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Songs by Omkar</span><p class="desc">Songs written, directed and produced by Omkar</p><span class="host"><b>song</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://ok-studios.omkarkadam.in/" rel="noopener" target="_blank"><span class="title">OK Studios</span><p class="desc">Creative drone videos and travel vlogs that capture places, journeys and moments from a fresh perspective.</p><span class="host"><b>ok-studios</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-</ul>
-</section>
-<section aria-labelledby="g2" class="group open">
-<h2 id="g2">5. Inspire and Motivate  <small>2 sites ( Drive | Time )</small></h2>
-<ul class="list">
-<li><a class="row" href="https://drive.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Inspire And Motivate</span><p class="desc">A push for the days you need one. Short, honest words to get you moving again.</p><span class="host"><b>drive</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://time.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Life In Decades</span><p class="desc">See your life laid out decade by decade, and decide what to do with the time you have.</p><span class="host"><b>time</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-</ul>
-</section>
-<section aria-labelledby="g8" class="group open">
-<h2 id="g8">6. Finance Guide  <small>4 sites ( Finance | Indian Stocks Visualiser | USA Stocks Visualiser | Visualise Jobs )</small></h2>
-<ul class="list">
-<li><a class="row" href="https://finance.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Finance Guide</span><p class="desc">Money basics in plain language: saving, investing and planning with confidence.</p><span class="host"><b>finance</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://300-indian-stocks.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Indian Stocks Visualiser</span><p class="desc">Explore and visualise 300 Indian stocks in an interactive dashboard.</p><span class="host"><b>300-indian-stocks</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://300-usa-stocks.omkarkadam.in" rel="noopener" target="_blank"><span class="title">USA Stocks Visualiser</span><p class="desc">Explore and visualise 300 US stocks in an interactive dashboard.</p><span class="host"><b>300-usa-stocks</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://job.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Visualise Jobs</span><p class="desc">Explore and visualise job opportunities in an interactive dashboard.</p><span class="host"><b>job</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-</ul>
-</section>
-<section aria-labelledby="g3" class="group open">
-<h2 id="g3">7. Travel  <small>4 sites ( Guide | World Map | World Market | AQI Monitor )</small></h2>
-<ul class="list">
-<li><a class="row" href="https://guide.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Mumbai Local Guide</span><p class="desc">Explore Mumbai with me as your Mumbai Tour Guide.</p><span class="host"><b>guide</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://world-map.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Realtime World Map</span><p class="desc">Explore a realtime world map and discover what's happening around the globe.</p><span class="host"><b>world-map</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://world-market.omkarkadam.in" rel="noopener" target="_blank"><span class="title">World Market</span><p class="desc">Explore global stock markets, major indices and market activity around the world.</p><span class="host"><b>world-market</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://aqi.omkarkadam.in" rel="noopener" target="_blank"><span class="title">AQI Monitor</span><p class="desc">Monitor air quality around the world and explore air pollution conditions.</p><span class="host"><b>aqi</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-</ul>
-</section>
-<section aria-labelledby="g4" class="group open">
-<h2 id="g4">8. Play  <small>8 sites ( Gaming | Gomi Sort | Super Resume | Ramayana | Nutri Crush | Vision 2048 | Dave | Test )</small></h2>
-<ul class="list">
-<li><a class="row" href="https://gaming.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Game Streaming</span><p class="desc">Watch games live and drop into the stream.</p><span class="host"><b>gaming</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://gomi-sort.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Gomi Waste Sort</span><p class="desc">Find out which bin each item belongs in, with Japanese-style waste sorting made simple.</p><span class="host"><b>gomi-sort</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://super-resume.omkarkadam.in/" rel="noopener" target="_blank"><span class="title">Super Gamified Resume</span><p class="desc">A resume you can play through, with levels, quests and achievements.</p><span class="host"><b>super-resume</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://ramayana.omkarkadam.in/" rel="noopener" target="_blank"><span class="title">Ramayana</span><p class="desc">The timeless epic of Rama, Sita and Hanuman, told in a new way.</p><span class="host"><b>ramayana</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://nutri-crush.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Nutri Crush</span><p class="desc">Match nutritious foods in a fun, colorful puzzle game.</p><span class="host"><b>nutri-crush</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://vision-2048.omkarkadam.in/" rel="noopener" target="_blank"><span class="title">Vision 2048</span><p class="desc">Play a 2048-inspired puzzle game built around vision and strategy.</p><span class="host"><b>vision-2048</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-
-
-
-<li><a class="row" href="https://dave.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Dangerous Dave</span><p class="desc">Jump into a classic-inspired platform adventure.</p><span class="host"><b>dave</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-
-
-
-
-<li><a class="row" href="https://test.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Test</span><p class="desc">A test site for experiments and demos.</p><span class="host"><b>test</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-
-
-</ul>
-</section><section aria-labelledby="g10" class="group open"><h2 id="g10">9. Play Multiplayer  <small>8 sites ( Tic Tac Toe | Ludo | Chain Reaction | Kapital Kings | Chess | Snakes &amp; Ladders | Punch | Rock Paper Scissors )</small></h2><ul class="list"><li><a class="row" href="https://tic-tac-toe.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Tic-Tac-Toe</span><p class="desc">A quick strategy game of Xs and Os.</p><span class="host"><b>tic-tac-toe</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li><li><a class="row" href="https://ludo.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Ludo</span><p class="desc">Play the classic board game with friends or family.</p><span class="host"><b>ludo</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li><li><a class="row" href="https://chain-reaction.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Chain Reaction</span><p class="desc">Trigger chain reactions and outsmart your opponents.</p><span class="host"><b>chain-reaction</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li><li><a class="row" href="https://kapital-kings.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Kapital Kings</span><p class="desc">Build Assets</p><span class="host"><b>kapital-kings</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li><li><a class="row" href="https://chess.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Chess</span><p class="desc">Challenge friends to a classic game of chess.</p><span class="host"><b>chess</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="http://snakes-and-ladders.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Snakes &amp; Ladders</span><p class="desc">Race to the top of the board with friends, dodging snakes and climbing ladders.</p><span class="host"><b>snakes-and-ladders</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li><li><a class="row" href="https://punch.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Punch</span><p class="desc">Test your speed and see how many punches you can land in 60 seconds.</p><span class="host"><b>punch</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li><li><a class="row" href="https://rpc.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Rock Paper Scissors</span><p class="desc">Challenge friends to the classic rock, paper and scissors game.</p><span class="host"><b>rpc</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li></ul></section><section aria-labelledby="g11" class="group open"><h2 id="g11">10. Play VR / AR / XR  <small>7 sites ( Dave VR | Neon Blades VR | Neon Blades AR | Tesla Roadster VR | Burj Khalifa VR | Neon Runner | Neon Punch )</small></h2><ul class="list"><li><a class="row" href="https://davevr.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Dave VR</span><p class="desc">Explore the Dave experience in virtual reality.</p><span class="host"><b>davevr</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li><li><a class="row" href="https://neon-blades.omkarkadam.in/" rel="noopener" target="_blank"><span class="title">Neon Blades VR</span><p class="desc">Dive into a neon-lit arcade action game.</p><span class="host"><b>neon-blades</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li><li><a class="row" href="https://neon-blades.omkarkadam.in/AR" rel="noopener" target="_blank"><span class="title">Neon Blades AR</span><p class="desc">Experience Neon Blades in augmented reality.</p><span class="host"><b>neon-blades</b>.omkarkadam.in/AR<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li><li><a class="row" href="https://flying-car.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Tesla Roadster VR</span><p class="desc">Experience the Tesla Roadster from the driver's seat in virtual reality.</p><span class="host"><b>flying-car</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li><li><a class="row" href="https://climb-burj-khalifa.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Burj Khalifa VR</span><p class="desc">Take on a virtual reality climb of the iconic Burj Khalifa.</p><span class="host"><b>climb-burj-khalifa</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li><li><a class="row" href="https://neon-runner.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Neon Runner</span><p class="desc">Race through a fast-paced neon-lit runner game.</p><span class="host"><b>neon-runner</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li><li><a class="row" href="https://neon-punch.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Neon Punch</span><p class="desc">Throw fast-paced punches in a neon-lit arcade experience.</p><span class="host"><b>neon-punch</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li></ul></section>
-<section aria-labelledby="g9" class="group open">
-<h2 id="g9">11. Fun Apps  <small>3 sites ( Age Detection | Video Call | Chat )</small></h2>
-<ul class="list">
-<li><a class="row" href="https://age-detection.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Age Detection</span><p class="desc">Explore an app that estimates age from a face image.</p><span class="host"><b>age-detection</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://video-call.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Video Call</span><p class="desc">Connect face-to-face with a browser-based video call.</p><span class="host"><b>video-call</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li><li><a class="row" href="https://chat.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Chat</span><p class="desc">Chat and connect with others online.</p><span class="host"><b>chat</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-</ul>
-</section>
-<section aria-labelledby="g5" class="group open">
-<h2 id="g5">12. Dating  <small>5 sites ( Dating | Tracker | Kamasutra | Skore | Be Fearless )</small></h2>
-<ul class="list">
-<li><a class="row" href="https://dating.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Date Omkar</span><p class="desc">Say hello. A friendly little page for starting a conversation with me.</p><span class="host"><b>dating</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://tracker.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Tracker</span><p class="desc">A tracker for keeping tabs on what matters.</p><span class="host"><b>tracker</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://kamasutra.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Kama Sutra</span><p class="desc">The Art of Love.</p><span class="host"><b>kamasutra</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://skore.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Realtime Bodycount</span><p class="desc">A live counter that keeps score as it happens, with no refresh needed.</p><span class="host"><b>skore</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-<li><a class="row" href="https://brave.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Be Fearless</span><p class="desc">Be brave. Be bold. Be fearless.</p><span class="host"><b>brave</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span></a></li>
-</ul>
-</section>
-</main>
-<footer>
-<span>© <span id="y">2026</span> Omkar Kadam</span>
-<a href="https://omkarkadam.in">omkarkadam.in</a>
-</footer>
-</div>
-<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
-<script>
-(function(){
-  var cv=document.getElementById('stars');
-  if(!cv||!cv.getContext)return;
-  var ctx=cv.getContext('2d');
-  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var W=0,H=0,dpr=1,stars=[],shooters=[],rgb=[241,236,247],gold=[233,185,90];
-
-  function parse(c){
-    var m=c.trim().match(/^#([0-9a-f]{6})$/i);
-    if(!m)return null;
-    var n=parseInt(m[1],16);
-    return [n>>16&255,n>>8&255,n&255];
-  }
-  function readColors(){
-    var cs=getComputedStyle(document.documentElement);
-    rgb=parse(cs.getPropertyValue('--ink'))||rgb;
-    gold=parse(cs.getPropertyValue('--gold'))||gold;
-  }
-  function resize(){
-    dpr=Math.min(window.devicePixelRatio||1,2);
-    W=window.innerWidth;H=window.innerHeight;
-    cv.width=W*dpr;cv.height=H*dpr;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    var count=Math.round(Math.min(220,Math.max(70,W*H/9000)));
-    stars=[];
-    for(var i=0;i<count;i++){
-      var z=Math.random();            // depth: 0 far, 1 near
-      stars.push({
-        x:Math.random()*W,y:Math.random()*H,z:z,
-        r:0.4+z*1.4,
-        v:0.08+z*0.45,                // drift speed
-        tw:Math.random()*Math.PI*2,
-        ts:0.6+Math.random()*1.6,
-        warm:Math.random()<0.18
-      });
-    }
-  }
-  function spawnShooter(){
-    var fromLeft=Math.random()<0.5;
-    shooters.push({
-      x:fromLeft?Math.random()*W*0.6:W*0.4+Math.random()*W*0.6,
-      y:Math.random()*H*0.4,
-      vx:(fromLeft?1:-1)*(6+Math.random()*4),
-      vy:2.5+Math.random()*2.5,
-      life:1
-    });
-  }
-  function frame(t){
-    ctx.clearRect(0,0,W,H);
-    var s=t/1000;
-    for(var i=0;i<stars.length;i++){
-      var st=stars[i];
-      st.x-=st.v;st.y+=st.v*0.18;
-      if(st.x<-4){st.x=W+4;st.y=Math.random()*H}
-      if(st.y>H+4){st.y=-4;st.x=Math.random()*W}
-      var a=(0.25+0.75*st.z)*(0.55+0.45*Math.sin(s*st.ts+st.tw));
-      var c=st.warm?gold:rgb;
-      ctx.fillStyle='rgba('+c[0]+','+c[1]+','+c[2]+','+a.toFixed(3)+')';
-      ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,6.2832);ctx.fill();
-      if(st.z>0.85){
-        ctx.fillStyle='rgba('+c[0]+','+c[1]+','+c[2]+','+(a*0.12).toFixed(3)+')';
-        ctx.beginPath();ctx.arc(st.x,st.y,st.r*3.2,0,6.2832);ctx.fill();
+      function gtag() {
+        dataLayer.push(arguments);
       }
-    }
-    if(Math.random()<0.004&&shooters.length<2)spawnShooter();
-    for(var j=shooters.length-1;j>=0;j--){
-      var sh=shooters[j];
-      sh.x+=sh.vx;sh.y+=sh.vy;sh.life-=0.014;
-      if(sh.life<=0||sh.x<-50||sh.x>W+50||sh.y>H+50){shooters.splice(j,1);continue}
-      var g=ctx.createLinearGradient(sh.x,sh.y,sh.x-sh.vx*9,sh.y-sh.vy*9);
-      g.addColorStop(0,'rgba('+gold[0]+','+gold[1]+','+gold[2]+','+(0.9*sh.life).toFixed(3)+')');
-      g.addColorStop(1,'rgba('+gold[0]+','+gold[1]+','+gold[2]+',0)');
-      ctx.strokeStyle=g;ctx.lineWidth=1.6;ctx.lineCap='round';
-      ctx.beginPath();ctx.moveTo(sh.x,sh.y);ctx.lineTo(sh.x-sh.vx*9,sh.y-sh.vy*9);ctx.stroke();
-    }
-    if(!reduce)requestAnimationFrame(frame);
-  }
-  readColors();resize();
-  window.addEventListener('resize',function(){resize();if(reduce)frame(0)});
-  if(window.matchMedia){
-    var mq=window.matchMedia('(prefers-color-scheme:light)');
-    var onChange=function(){readColors();if(reduce)frame(0)};
-    if(mq.addEventListener)mq.addEventListener('change',onChange);
-  }
-  if(reduce)frame(0);else requestAnimationFrame(frame);
-})();
-</script>
-<script>
-(function(){
-  var btn=document.getElementById('music');
-  var AC=window.AudioContext||window.webkitAudioContext;
-  if(!btn)return;
-  if(!AC){btn.hidden=true;return}
+      gtag('js', new Date());
+      gtag('config', 'G-PGR4Y0TVNP');
+    </script>
 
-  var ctx,master,bus,delay,playing=false,chordTimer,bellTimer,ci=0;
-  // Slow, gentle progression: Cmaj9 > Am9 > Fmaj7 > G
-  var chords=[
-    [48,55,59,62,64],
-    [45,52,55,59,64],
-    [41,53,57,60,64],
-    [43,50,55,59,62]
-  ];
-  var penta=[0,2,4,7,9];
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport" />
+    <title>Omkar Kadam: Subdomains</title>
+    <meta content="Sixteen small sites by Omkar Kadam, from an idea vault and pregnancy and fitness guides to Mumbai local trains." name="description" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&amp;family=Instrument+Sans:wght@400;500&amp;display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        --bg: #1a1124;
+        --bg2: #231733;
+        --ink: #f1ecf7;
+        --mute: #a99bbd;
+        --line: #38294c;
+        --gold: #e9b95a;
+        --hover: #2a1c3d;
+        --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+        --sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+      }
 
-  function mtof(m){return 440*Math.pow(2,(m-69)/12)}
+      @media (prefers-color-scheme:light) {
+        :root:not([data-theme="dark"]) {
+          --bg: #f4f1f8;
+          --bg2: #ebe5f3;
+          --ink: #241733;
+          --mute: #6b5a80;
+          --line: #d6cce3;
+          --gold: #9a6a05;
+          --hover: #e8e0f1
+        }
+      }
 
-  function impulse(c){
-    var len=Math.floor(c.sampleRate*4),b=c.createBuffer(2,len,c.sampleRate);
-    for(var ch=0;ch<2;ch++){
-      var d=b.getChannelData(ch);
-      for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.5);
-    }
-    return b;
-  }
+      :root[data-theme="light"] {
+        --bg: #f4f1f8;
+        --bg2: #ebe5f3;
+        --ink: #241733;
+        --mute: #6b5a80;
+        --line: #d6cce3;
+        --gold: #9a6a05;
+        --hover: #e8e0f1
+      }
 
-  function setup(){
-    ctx=new AC();
-    master=ctx.createGain();master.gain.value=0;
-    var comp=ctx.createDynamicsCompressor();
-    master.connect(comp);comp.connect(ctx.destination);
+      :root[data-theme="dark"] {
+        --bg: #1a1124;
+        --bg2: #231733;
+        --ink: #f1ecf7;
+        --mute: #a99bbd;
+        --line: #38294c;
+        --gold: #e9b95a;
+        --hover: #2a1c3d
+      }
 
-    bus=ctx.createGain();
-    var dry=ctx.createGain();dry.gain.value=0.5;
-    var wet=ctx.createGain();wet.gain.value=0.75;
-    var conv=ctx.createConvolver();conv.buffer=impulse(ctx);
-    bus.connect(dry);dry.connect(master);
-    bus.connect(conv);conv.connect(wet);wet.connect(master);
+      html {
+        height: 100%;
+        scroll-padding-top: env(safe-area-inset-top, 0px)
+      }
 
-    delay=ctx.createDelay(2);delay.delayTime.value=0.62;
-    var fb=ctx.createGain();fb.gain.value=0.35;
-    delay.connect(fb);fb.connect(delay);delay.connect(bus);
-  }
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit
+      }
 
-  function chord(){
-    var notes=chords[ci++%chords.length],t=ctx.currentTime,dur=11;
-    notes.forEach(function(m,i){
-      [-5,5].forEach(function(det){
-        var o=ctx.createOscillator();
-        o.type=i===0?'sine':'triangle';
-        o.frequency.value=mtof(m);
-        o.detune.value=det;
-        var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=700;
-        var g=ctx.createGain(),peak=i===0?0.09:0.045;
-        g.gain.setValueAtTime(0.0001,t);
-        g.gain.linearRampToValueAtTime(peak,t+4);
-        g.gain.linearRampToValueAtTime(peak*0.8,t+dur-1);
-        g.gain.linearRampToValueAtTime(0.0001,t+dur+5);
-        o.connect(f);f.connect(g);g.connect(bus);
-        o.start(t);o.stop(t+dur+5.2);
-      });
-    });
-    chordTimer=setTimeout(chord,(dur-2)*1000);
-  }
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased
+      }
 
-  function bell(){
-    var t=ctx.currentTime;
-    var m=72+penta[Math.floor(Math.random()*penta.length)]+(Math.random()<0.3?12:0);
-    var o=ctx.createOscillator();o.type='sine';o.frequency.value=mtof(m);
-    var h=ctx.createOscillator();h.type='sine';h.frequency.value=mtof(m)*2;
-    var hg=ctx.createGain();hg.gain.value=0.25;
-    var g=ctx.createGain();
-    g.gain.setValueAtTime(0.0001,t);
-    g.gain.linearRampToValueAtTime(0.07,t+0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001,t+4.5);
-    o.connect(g);h.connect(hg);hg.connect(g);
-    g.connect(bus);g.connect(delay);
-    o.start(t);h.start(t);o.stop(t+4.6);h.stop(t+4.6);
-    bellTimer=setTimeout(bell,3500+Math.random()*5000);
-  }
+      a {
+        color: inherit;
+        text-decoration: none
+      }
 
-  function schedule(){
-    clearTimeout(chordTimer);clearTimeout(bellTimer);
-    chord();
-    bellTimer=setTimeout(bell,2500);
-  }
+      a:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: -2px
+      }
 
-  function ui(){
-    btn.classList.toggle('on',playing);
-    btn.setAttribute('aria-pressed',playing?'true':'false');
-    var l=playing?'Pause ambient music':'Play ambient music';
-    btn.setAttribute('aria-label',l);btn.title=l;
-  }
+      .music {
+        position: fixed;
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        z-index: 5;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--bg2);
+        color: var(--gold);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        padding: 0;
+        transition: background .25s, transform .25s
+      }
 
-  function start(){
-    if(!ctx)setup();
-    playing=true;
-    ctx.resume();
-    var t=ctx.currentTime;
-    master.gain.cancelScheduledValues(t);
-    master.gain.setValueAtTime(master.gain.value,t);
-    master.gain.linearRampToValueAtTime(0.55,t+3);
-    schedule();ui();
-  }
+      .music:hover {
+        background: var(--hover);
+        transform: scale(1.06)
+      }
 
-  function stop(){
-    playing=false;
-    clearTimeout(chordTimer);clearTimeout(bellTimer);
-    var t=ctx.currentTime;
-    master.gain.cancelScheduledValues(t);
-    master.gain.setValueAtTime(master.gain.value,t);
-    master.gain.linearRampToValueAtTime(0,t+1.5);
-    setTimeout(function(){if(!playing)ctx.suspend()},1700);
-    ui();
-  }
+      .music:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px
+      }
 
-  btn.addEventListener('click',function(){playing?stop():start()});
+      .music svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round
+      }
 
-  document.addEventListener('visibilitychange',function(){
-    if(!ctx||!playing)return;
-    if(document.hidden){
-      clearTimeout(chordTimer);clearTimeout(bellTimer);
-      ctx.suspend();
-    }else{
-      ctx.resume();schedule();
-    }
-  });
-})();
-</script>
-<script>
-(function(){
-  var groups=Array.from(document.querySelectorAll('.group'));
-  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+      .music .w {
+        display: none
+      }
 
-  function setHeight(section,open,instant){
-    var list=section.querySelector(':scope > .list');
-    var h=section.querySelector(':scope > h2');
-    if(!list)return;
-    if(h)h.setAttribute('aria-expanded',open?'true':'false');
+      .music.on .w {
+        display: inline
+      }
 
-    if(instant||reduce){
-      section.classList.toggle('open',open);
-      list.style.height=open?'auto':'0px';
-      return;
-    }
+      .music.on .x {
+        display: none
+      }
 
-    list.style.height=list.getBoundingClientRect().height+'px';
-    list.offsetHeight;
+      .music:not(.on)::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: 50%;
+        border: 1px solid var(--gold);
+        animation: ping 2.6s ease-out infinite;
+        pointer-events: none
+      }
 
-    if(open){
-      section.classList.add('open');
-      list.style.height=list.scrollHeight+'px';
-      list.addEventListener('transitionend',function done(e){
-        if(e.propertyName!=='height')return;
-        list.removeEventListener('transitionend',done);
-        if(section.classList.contains('open'))list.style.height='auto';
-      });
-    }else{
-      section.classList.remove('open');
-      requestAnimationFrame(function(){
-        requestAnimationFrame(function(){list.style.height='0px';});
-      });
-    }
-  }
+      @keyframes ping {
+        from {
+          transform: scale(1);
+          opacity: .7
+        }
 
-  groups.forEach(function(section){
-    var h=section.querySelector(':scope > h2');
-    var list=section.querySelector(':scope > .list');
-    if(list)list.style.height=section.classList.contains('open')?'auto':'0px';
-    if(!h)return;
-    h.setAttribute('role','button');
-    h.setAttribute('tabindex','0');
-    h.setAttribute('aria-expanded',section.classList.contains('open')?'true':'false');
-    function toggle(){setHeight(section,!section.classList.contains('open'),false)}
-    h.addEventListener('click',toggle);
-    h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
-  });
+        to {
+          transform: scale(1.7);
+          opacity: 0
+        }
+      }
 
-  document.getElementById('collapseAll').addEventListener('click',function(){
-    groups.forEach(function(s){setHeight(s,false,false)});
-  });
-  document.getElementById('expandAll').addEventListener('click',function(){
-    groups.forEach(function(s){setHeight(s,true,false)});
-  });
-})();
-</script>
-</body>
+      @media (prefers-reduced-motion:reduce) {
+        .music:not(.on)::after {
+          animation: none;
+          display: none
+        }
+
+        .music {
+          transition: none
+        }
+      }
+
+      #stars {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 clamp(20px, 5vw, 48px)
+      }
+
+      header {
+        padding: clamp(22px, 4vw, 42px) 0 clamp(14px, 2.5vw, 22px);
+        text-align: center
+      }
+
+      .name {
+        font-family: var(--serif);
+        font-weight: 300;
+        font-size: clamp(23px, 3.6vw, 42px);
+        line-height: 1;
+        letter-spacing: -.025em;
+        margin: 0;
+        font-variation-settings: 'opsz' 144;
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: .35em;
+        flex-wrap: wrap
+      }
+
+      .name .xplorer {
+        font-family: var(--sans);
+        font-size: clamp(11px, 1.4vw, 14px);
+        font-weight: 400;
+        letter-spacing: .02em;
+        color: var(--mute);
+        font-style: normal
+      }
+
+      .name .xplorer .subdomain {
+        color: var(--gold)
+      }
+
+      .name span {
+        display: inline-block;
+        overflow: hidden;
+        vertical-align: top;
+        padding-right: .05em
+      }
+
+      .name span:first-child {
+        margin-right: .22em
+      }
+
+      .name span i {
+        display: block;
+        font-style: normal;
+        animation: rise 1s cubic-bezier(.2, .7, .2, 1) both
+      }
+
+      .name span:nth-child(2) i {
+        animation-delay: .12s;
+        color: var(--gold);
+        font-style: italic;
+        font-weight: 300
+      }
+
+      @keyframes rise {
+        from {
+          transform: translateY(105%)
+        }
+
+        to {
+          transform: none
+        }
+      }
+
+      .lede {
+        max-width: 46ch;
+        margin: clamp(8px, 1.4vw, 12px) auto 0;
+        color: var(--mute);
+        font-size: 15px
+      }
+
+      .header-line {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        white-space: nowrap
+      }
+
+      .header-line .name {
+        justify-content: flex-start;
+        flex-wrap: nowrap
+      }
+
+      .section-controls {
+        text-align: right;
+        margin: 0;
+        font-size: 11px;
+        color: var(--mute);
+        flex: none
+      }
+
+      @media (max-width:420px) {
+        .header-line {
+          gap: 8px
+        }
+
+        .name .xplorer {
+          font-size: 11px
+        }
+
+        .section-controls {
+          font-size: 10px
+        }
+
+        .section-controls button {
+          padding-left: 2px;
+          padding-right: 2px
+        }
+      }
+
+      .section-controls button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 2px 4px;
+        cursor: pointer
+      }
+
+      .section-controls button:hover {
+        color: var(--gold)
+      }
+
+      .section-controls .sep {
+        opacity: .55
+      }
+
+      .group {
+        margin-top: clamp(10px, 1.5vw, 16px)
+      }
+
+      .group h2 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: 17px;
+        margin: 0 0 6px;
+        color: var(--gold);
+        display: flex;
+        align-items: baseline;
+        gap: 14px
+      }
+
+      .group h2 {
+        cursor: pointer;
+        user-select: none
+      }
+
+      .group h2::after {
+        content: "+";
+        margin-left: auto;
+        font-family: var(--sans);
+        font-size: 18px;
+        font-weight: 500;
+        color: var(--mute);
+        transition: transform .55s cubic-bezier(.16, 1, .3, 1), color .35s ease
+      }
+
+      .group.open h2::after {
+        content: "−";
+        transform: rotate(180deg);
+        color: var(--gold)
+      }
+
+      .group .list {
+        display: block;
+        overflow: hidden;
+        height: 0;
+        opacity: 0;
+        transform: translateY(-2px);
+        transform-origin: top;
+        transition: height .62s cubic-bezier(.22, 1, .36, 1), opacity .34s ease, transform .5s cubic-bezier(.22, 1, .36, 1);
+        will-change: height, opacity, transform
+      }
+
+      .group.open .list {
+        opacity: 1;
+        transform: translateY(0)
+      }
+
+      .group h2 small {
+        font-family: var(--sans);
+        font-size: 14px;
+        color: var(--mute);
+        font-weight: 400
+      }
+
+      .list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--line);
+        counter-reset: sr
+      }
+
+      .list li {
+        border-bottom: 1px solid var(--line);
+        counter-increment: sr
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
+        gap: 4px 24px;
+        align-items: center;
+        padding: clamp(7px, 1vw, 10px) clamp(4px, 1vw, 10px);
+        transition: background .25s, padding .25s
+      }
+
+      .row::before {
+        content: counter(sr) '.';
+        color: var(--mute);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+        padding-right: 4px
+      }
+
+      .row:hover {
+        background: var(--hover);
+        padding-left: clamp(10px, 1.6vw, 18px)
+      }
+
+      .title {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(17px, 1.9vw, 21px);
+        line-height: 1.1;
+        letter-spacing: -.01em
+      }
+
+      .desc {
+        color: var(--mute);
+        margin: 0;
+        max-width: 44ch;
+        font-size: 13px;
+        line-height: 1.35
+      }
+
+      .host {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--ink);
+        white-space: nowrap
+      }
+
+      .host b {
+        font-weight: 500;
+        color: var(--gold)
+      }
+
+      .host svg {
+        width: 16px;
+        height: 16px;
+        flex: none;
+        transition: transform .25s;
+        color: var(--gold)
+      }
+
+      .row:hover .host svg {
+        transform: translate(3px, -3px)
+      }
+
+      footer {
+        margin-top: clamp(20px, 3vw, 32px);
+        padding: 12px 0 20px;
+        border-top: 1px solid var(--line);
+        color: var(--mute);
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap
+      }
+
+      footer a {
+        color: var(--ink);
+        border-bottom: 1px solid var(--gold)
+      }
+
+      @media (max-width:760px) {
+        .row {
+          grid-template-columns: 28px 1fr;
+          gap: 4px 8px
+        }
+
+        .row::before {
+          grid-row: 1 / span 3;
+          align-self: start;
+          padding-top: 3px
+        }
+
+        .row .title,
+        .row .desc,
+        .row .host {
+          grid-column: 2
+        }
+
+        .host {
+          margin-top: 6px
+        }
+      }
+
+      @media (prefers-reduced-motion:reduce) {
+        .name span i {
+          animation: none
+        }
+
+        .row,
+        .host svg,
+        .group .list,
+        .group h2::after {
+          transition: none
+        }
+      }
+
+      .group h2 small {
+        font-size: 11px;
+        line-height: 1.25;
+        white-space: normal;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas aria-hidden="true" id="stars"></canvas>
+    <button aria-label="Play ambient music" aria-pressed="false" class="music" id="music" title="Play ambient music" type="button"><svg aria-hidden="true" viewbox="0 0 24 24">
+        <path d="M4 9v6h4l5 4V5L8 9H4z"></path>
+        <path class="w" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"></path>
+        <path class="x" d="M16 9l5 6M21 9l-5 6"></path>
+      </svg></button>
+    <div class="wrap">
+      <header>
+        <div class="header-line">
+          <h1 class="name"><small class="xplorer">Xplore <span class="subdomain">Subdomain</span></small></h1>
+          <div class="section-controls" aria-label="Section controls"><button type="button" id="collapseAll">Collapse All</button><span class="sep"> / </span><button type="button" id="expandAll">Expand All</button></div>
+        </div>
+      </header>
+
+      <main>
+        <section aria-labelledby="g0" class="group open">
+          <h2 id="g0">1. Imagine. Innovate. Invest. <small>2 sites ( Idea | Support )</small></h2>
+          <ul class="list">
+            <li><a class="row" href="https://idea.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Idea Vault</span>
+                <p class="desc">A vault for ideas worth building, from the first spark to something worth backing.</p><span class="host"><b>idea</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://support.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Support</span>
+                <p class="desc">Support Omkar's ideas, projects and creative work.</p><span class="host"><b>support</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="g1" class="group open">
+          <h2 id="g1">2. Body and Wellbeing <small>4 sites ( Food | Fitness | Dhyan | Yoga )</small></h2>
+          <ul class="list">
+            <li><a class="row" href="https://food.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Essential Foods List</span>
+                <p class="desc">The everyday foods worth keeping in your kitchen, and why each one earns its place.</p><span class="host"><b>food</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://fitness.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Fitness Guide</span>
+                <p class="desc">Simple routines and habits to build strength and stamina, whatever your starting point.</p><span class="host"><b>fitness</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://dhyan.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Meditate</span>
+                <p class="desc">A quiet space to sit, breathe and settle your mind. Dhyan, in a few minutes a day.</p><span class="host"><b>dhyan</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://yoga.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Yoga</span>
+                <p class="desc">Explore yoga from its traditional roots to modern practice.</p><span class="host"><b>yoga</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="g7" class="group open">
+          <h2 id="g7">3. Pregnancy Guide <small>1 site ( Pregnancy )</small></h2>
+          <ul class="list">
+            <li><a class="row" href="https://pregnancy.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Pregnancy Guide</span>
+                <p class="desc">A calm, clear companion for expecting parents, from the first weeks to the first days at home.</p><span class="host"><b>pregnancy</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="g6" class="group open">
+          <h2 id="g6">4. Relax, Rejuvenate, Refresh <small>3 sites ( Massage | Song | Studios )</small></h2>
+          <ul class="list">
+            <li><a class="row" href="https://massage.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Massages</span>
+                <p class="desc">Massage and recovery, for when your body needs to slow down and reset.</p><span class="host"><b>massage</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://song.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Songs by Omkar</span>
+                <p class="desc">Songs written, directed and produced by Omkar</p><span class="host"><b>song</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://ok-studios.omkarkadam.in/" rel="noopener" target="_blank"><span class="title">OK Studios</span>
+                <p class="desc">Creative drone videos and travel vlogs that capture places, journeys and moments from a fresh perspective.</p><span class="host"><b>ok-studios</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="g2" class="group open">
+          <h2 id="g2">5. Inspire and Motivate <small>2 sites ( Drive | Time )</small></h2>
+          <ul class="list">
+            <li><a class="row" href="https://drive.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Inspire And Motivate</span>
+                <p class="desc">A push for the days you need one. Short, honest words to get you moving again.</p><span class="host"><b>drive</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://time.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Life In Decades</span>
+                <p class="desc">See your life laid out decade by decade, and decide what to do with the time you have.</p><span class="host"><b>time</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="g8" class="group open">
+          <h2 id="g8">6. Finance Guide <small>4 sites ( Finance | Indian Stocks Visualiser | USA Stocks Visualiser | Visualise Jobs )</small></h2>
+          <ul class="list">
+            <li><a class="row" href="https://finance.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Finance Guide</span>
+                <p class="desc">Money basics in plain language: saving, investing and planning with confidence.</p><span class="host"><b>finance</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://300-indian-stocks.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Indian Stocks Visualiser</span>
+                <p class="desc">Explore and visualise 300 Indian stocks in an interactive dashboard.</p><span class="host"><b>300-indian-stocks</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://300-usa-stocks.omkarkadam.in" rel="noopener" target="_blank"><span class="title">USA Stocks Visualiser</span>
+                <p class="desc">Explore and visualise 300 US stocks in an interactive dashboard.</p><span class="host"><b>300-usa-stocks</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://job.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Visualise Jobs</span>
+                <p class="desc">Explore and visualise job opportunities in an interactive dashboard.</p><span class="host"><b>job</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="g3" class="group open">
+          <h2 id="g3">7. Travel <small>4 sites ( Guide | World Map | World Market | AQI Monitor )</small></h2>
+          <ul class="list">
+            <li><a class="row" href="https://guide.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Mumbai Local Guide</span>
+                <p class="desc">Explore Mumbai with me as your Mumbai Tour Guide.</p><span class="host"><b>guide</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://world-map.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Realtime World Map</span>
+                <p class="desc">Explore a realtime world map and discover what's happening around the globe.</p><span class="host"><b>world-map</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://world-market.omkarkadam.in" rel="noopener" target="_blank"><span class="title">World Market</span>
+                <p class="desc">Explore global stock markets, major indices and market activity around the world.</p><span class="host"><b>world-market</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://aqi.omkarkadam.in" rel="noopener" target="_blank"><span class="title">AQI Monitor</span>
+                <p class="desc">Monitor air quality around the world and explore air pollution conditions.</p><span class="host"><b>aqi</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="g4" class="group open">
+          <h2 id="g4">8. Play <small>8 sites ( Gaming | Gomi Sort | Super Resume | Ramayana | Nutri Crush | Vision 2048 | Dave | Test )</small></h2>
+          <ul class="list">
+            <li><a class="row" href="https://gaming.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Game Streaming</span>
+                <p class="desc">Watch games live and drop into the stream.</p><span class="host"><b>gaming</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://gomi-sort.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Gomi Waste Sort</span>
+                <p class="desc">Find out which bin each item belongs in, with Japanese-style waste sorting made simple.</p><span class="host"><b>gomi-sort</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://super-resume.omkarkadam.in/" rel="noopener" target="_blank"><span class="title">Super Gamified Resume</span>
+                <p class="desc">A resume you can play through, with levels, quests and achievements.</p><span class="host"><b>super-resume</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://ramayana.omkarkadam.in/" rel="noopener" target="_blank"><span class="title">Ramayana</span>
+                <p class="desc">The timeless epic of Rama, Sita and Hanuman, told in a new way.</p><span class="host"><b>ramayana</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://nutri-crush.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Nutri Crush</span>
+                <p class="desc">Match nutritious foods in a fun, colorful puzzle game.</p><span class="host"><b>nutri-crush</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://vision-2048.omkarkadam.in/" rel="noopener" target="_blank"><span class="title">Vision 2048</span>
+                <p class="desc">Play a 2048-inspired puzzle game built around vision and strategy.</p><span class="host"><b>vision-2048</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+
+            <li><a class="row" href="https://dave.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Dangerous Dave</span>
+                <p class="desc">Jump into a classic-inspired platform adventure.</p><span class="host"><b>dave</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+
+            <li><a class="row" href="https://test.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Test</span>
+                <p class="desc">A test site for experiments and demos.</p><span class="host"><b>test</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+
+          </ul>
+        </section>
+        <section aria-labelledby="g10" class="group open">
+          <h2 id="g10">9. Play Multiplayer <small>8 sites ( Tic Tac Toe | Ludo | Chain Reaction | Kapital Kings | Chess | Snakes &amp; Ladders | Punch | Rock Paper Scissors )</small></h2>
+          <ul class="list">
+            <li><a class="row" href="https://tic-tac-toe.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Tic-Tac-Toe</span>
+                <p class="desc">A quick strategy game of Xs and Os.</p><span class="host"><b>tic-tac-toe</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://ludo.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Ludo</span>
+                <p class="desc">Play the classic board game with friends or family.</p><span class="host"><b>ludo</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://chain-reaction.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Chain Reaction</span>
+                <p class="desc">Trigger chain reactions and outsmart your opponents.</p><span class="host"><b>chain-reaction</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://kapital-kings.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Kapital Kings</span>
+                <p class="desc">Build Assets</p><span class="host"><b>kapital-kings</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://chess.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Chess</span>
+                <p class="desc">Challenge friends to a classic game of chess.</p><span class="host"><b>chess</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="http://snakes-and-ladders.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Snakes &amp; Ladders</span>
+                <p class="desc">Race to the top of the board with friends, dodging snakes and climbing ladders.</p><span class="host"><b>snakes-and-ladders</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://punch.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Punch</span>
+                <p class="desc">Test your speed and see how many punches you can land in 60 seconds.</p><span class="host"><b>punch</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://rpc.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Rock Paper Scissors</span>
+                <p class="desc">Challenge friends to the classic rock, paper and scissors game.</p><span class="host"><b>rpc</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="g11" class="group open">
+          <h2 id="g11">10. Play VR / AR / XR <small>8 sites ( Dave VR | Neon Blades VR | Neon Blades AR | Tesla Roadster VR | Burj Khalifa VR | Neon Runner VR | Neon Punch VR | Rock Climber VR )</small></h2>
+          <ul class="list">
+            <li><a class="row" href="https://davevr.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Dave VR</span>
+                <p class="desc">Explore the Dave experience in virtual reality.</p><span class="host"><b>davevr</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://neon-blades.omkarkadam.in/" rel="noopener" target="_blank"><span class="title">Neon Blades VR</span>
+                <p class="desc">Dive into a neon-lit arcade action game.</p><span class="host"><b>neon-blades</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://neon-blades.omkarkadam.in/AR" rel="noopener" target="_blank"><span class="title">Neon Blades AR</span>
+                <p class="desc">Experience Neon Blades in augmented reality.</p><span class="host"><b>neon-blades</b>.omkarkadam.in/AR<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://flying-car.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Tesla Roadster VR</span>
+                <p class="desc">Experience the Tesla Roadster from the driver's seat in virtual reality.</p><span class="host"><b>flying-car</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://climb-burj-khalifa.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Burj Khalifa VR</span>
+                <p class="desc">Take on a virtual reality climb of the iconic Burj Khalifa.</p><span class="host"><b>climb-burj-khalifa</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://neon-runner.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Neon Runner VR</span>
+                <p class="desc">Race through a fast-paced neon-lit runner game.</p><span class="host"><b>neon-runner</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://neon-punch.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Neon Punch VR</span>
+                <p class="desc">Throw fast-paced punches in a neon-lit arcade experience.</p><span class="host"><b>neon-punch</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://rock-climber.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Rock Climber VR</span>
+                <p class="desc">Scale sheer rock faces in a virtual reality climbing adventure.</p><span class="host"><b>rock-climber</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="g9" class="group open">
+          <h2 id="g9">11. Fun Apps <small>3 sites ( Age Detection | Video Call | Chat )</small></h2>
+          <ul class="list">
+            <li><a class="row" href="https://age-detection.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Age Detection</span>
+                <p class="desc">Explore an app that estimates age from a face image.</p><span class="host"><b>age-detection</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://video-call.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Video Call</span>
+                <p class="desc">Connect face-to-face with a browser-based video call.</p><span class="host"><b>video-call</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://chat.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Chat</span>
+                <p class="desc">Chat and connect with others online.</p><span class="host"><b>chat</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="g5" class="group open">
+          <h2 id="g5">12. Dating <small>5 sites ( Dating | Tracker | Kamasutra | Skore | Be Fearless )</small></h2>
+          <ul class="list">
+            <li><a class="row" href="https://dating.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Date Omkar</span>
+                <p class="desc">Say hello. A friendly little page for starting a conversation with me.</p><span class="host"><b>dating</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://tracker.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Tracker</span>
+                <p class="desc">A tracker for keeping tabs on what matters.</p><span class="host"><b>tracker</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://kamasutra.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Kama Sutra</span>
+                <p class="desc">The Art of Love.</p><span class="host"><b>kamasutra</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://skore.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Realtime Bodycount</span>
+                <p class="desc">A live counter that keeps score as it happens, with no refresh needed.</p><span class="host"><b>skore</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://brave.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Be Fearless</span>
+                <p class="desc">Be brave. Be bold. Be fearless.</p><span class="host"><b>brave</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+          </ul>
+        </section>
+      </main>
+      <footer>
+        <span>© <span id="y">2026</span> Omkar Kadam</span>
+        <a href="https://omkarkadam.in">omkarkadam.in</a>
+      </footer>
+    </div>
+    <script>
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+    <script>
+      (function() {
+        var cv = document.getElementById('stars');
+        if (!cv || !cv.getContext) return;
+        var ctx = cv.getContext('2d');
+        var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+        var W = 0,
+          H = 0,
+          dpr = 1,
+          stars = [],
+          shooters = [],
+          rgb = [241, 236, 247],
+          gold = [233, 185, 90];
+
+        function parse(c) {
+          var m = c.trim().match(/^#([0-9a-f]{6})$/i);
+          if (!m) return null;
+          var n = parseInt(m[1], 16);
+          return [n >> 16 & 255, n >> 8 & 255, n & 255];
+        }
+
+        function readColors() {
+          var cs = getComputedStyle(document.documentElement);
+          rgb = parse(cs.getPropertyValue('--ink')) || rgb;
+          gold = parse(cs.getPropertyValue('--gold')) || gold;
+        }
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = window.innerWidth;
+          H = window.innerHeight;
+          cv.width = W * dpr;
+          cv.height = H * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          var count = Math.round(Math.min(220, Math.max(70, W * H / 9000)));
+          stars = [];
+          for (var i = 0; i < count; i++) {
+            var z = Math.random(); // depth: 0 far, 1 near
+            stars.push({
+              x: Math.random() * W,
+              y: Math.random() * H,
+              z: z,
+              r: 0.4 + z * 1.4,
+              v: 0.08 + z * 0.45, // drift speed
+              tw: Math.random() * Math.PI * 2,
+              ts: 0.6 + Math.random() * 1.6,
+              warm: Math.random() < 0.18
+            });
+          }
+        }
+
+        function spawnShooter() {
+          var fromLeft = Math.random() < 0.5;
+          shooters.push({
+            x: fromLeft ? Math.random() * W * 0.6 : W * 0.4 + Math.random() * W * 0.6,
+            y: Math.random() * H * 0.4,
+            vx: (fromLeft ? 1 : -1) * (6 + Math.random() * 4),
+            vy: 2.5 + Math.random() * 2.5,
+            life: 1
+          });
+        }
+
+        function frame(t) {
+          ctx.clearRect(0, 0, W, H);
+          var s = t / 1000;
+          for (var i = 0; i < stars.length; i++) {
+            var st = stars[i];
+            st.x -= st.v;
+            st.y += st.v * 0.18;
+            if (st.x < -4) {
+              st.x = W + 4;
+              st.y = Math.random() * H
+            }
+            if (st.y > H + 4) {
+              st.y = -4;
+              st.x = Math.random() * W
+            }
+            var a = (0.25 + 0.75 * st.z) * (0.55 + 0.45 * Math.sin(s * st.ts + st.tw));
+            var c = st.warm ? gold : rgb;
+            ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, st.r, 0, 6.2832);
+            ctx.fill();
+            if (st.z > 0.85) {
+              ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a * 0.12).toFixed(3) + ')';
+              ctx.beginPath();
+              ctx.arc(st.x, st.y, st.r * 3.2, 0, 6.2832);
+              ctx.fill();
+            }
+          }
+          if (Math.random() < 0.004 && shooters.length < 2) spawnShooter();
+          for (var j = shooters.length - 1; j >= 0; j--) {
+            var sh = shooters[j];
+            sh.x += sh.vx;
+            sh.y += sh.vy;
+            sh.life -= 0.014;
+            if (sh.life <= 0 || sh.x < -50 || sh.x > W + 50 || sh.y > H + 50) {
+              shooters.splice(j, 1);
+              continue
+            }
+            var g = ctx.createLinearGradient(sh.x, sh.y, sh.x - sh.vx * 9, sh.y - sh.vy * 9);
+            g.addColorStop(0, 'rgba(' + gold[0] + ',' + gold[1] + ',' + gold[2] + ',' + (0.9 * sh.life).toFixed(3) + ')');
+            g.addColorStop(1, 'rgba(' + gold[0] + ',' + gold[1] + ',' + gold[2] + ',0)');
+            ctx.strokeStyle = g;
+            ctx.lineWidth = 1.6;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(sh.x, sh.y);
+            ctx.lineTo(sh.x - sh.vx * 9, sh.y - sh.vy * 9);
+            ctx.stroke();
+          }
+          if (!reduce) requestAnimationFrame(frame);
+        }
+        readColors();
+        resize();
+        window.addEventListener('resize', function() {
+          resize();
+          if (reduce) frame(0)
+        });
+        if (window.matchMedia) {
+          var mq = window.matchMedia('(prefers-color-scheme:light)');
+          var onChange = function() {
+            readColors();
+            if (reduce) frame(0)
+          };
+          if (mq.addEventListener) mq.addEventListener('change', onChange);
+        }
+        if (reduce) frame(0);
+        else requestAnimationFrame(frame);
+      })();
+    </script>
+    <script>
+      (function() {
+        var btn = document.getElementById('music');
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!btn) return;
+        if (!AC) {
+          btn.hidden = true;
+          return
+        }
+        var ctx, master, bus, delay, playing = false,
+          chordTimer, bellTimer, ci = 0;
+        // Slow, gentle progression: Cmaj9 > Am9 > Fmaj7 > G
+        var chords = [
+          [48, 55, 59, 62, 64],
+          [45, 52, 55, 59, 64],
+          [41, 53, 57, 60, 64],
+          [43, 50, 55, 59, 62]
+        ];
+        var penta = [0, 2, 4, 7, 9];
+
+        function mtof(m) {
+          return 440 * Math.pow(2, (m - 69) / 12)
+        }
+
+        function impulse(c) {
+          var len = Math.floor(c.sampleRate * 4),
+            b = c.createBuffer(2, len, c.sampleRate);
+          for (var ch = 0; ch < 2; ch++) {
+            var d = b.getChannelData(ch);
+            for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5);
+          }
+          return b;
+        }
+
+        function setup() {
+          ctx = new AC();
+          master = ctx.createGain();
+          master.gain.value = 0;
+          var comp = ctx.createDynamicsCompressor();
+          master.connect(comp);
+          comp.connect(ctx.destination);
+          bus = ctx.createGain();
+          var dry = ctx.createGain();
+          dry.gain.value = 0.5;
+          var wet = ctx.createGain();
+          wet.gain.value = 0.75;
+          var conv = ctx.createConvolver();
+          conv.buffer = impulse(ctx);
+          bus.connect(dry);
+          dry.connect(master);
+          bus.connect(conv);
+          conv.connect(wet);
+          wet.connect(master);
+          delay = ctx.createDelay(2);
+          delay.delayTime.value = 0.62;
+          var fb = ctx.createGain();
+          fb.gain.value = 0.35;
+          delay.connect(fb);
+          fb.connect(delay);
+          delay.connect(bus);
+        }
+
+        function chord() {
+          var notes = chords[ci++ % chords.length],
+            t = ctx.currentTime,
+            dur = 11;
+          notes.forEach(function(m, i) {
+            [-5, 5].forEach(function(det) {
+              var o = ctx.createOscillator();
+              o.type = i === 0 ? 'sine' : 'triangle';
+              o.frequency.value = mtof(m);
+              o.detune.value = det;
+              var f = ctx.createBiquadFilter();
+              f.type = 'lowpass';
+              f.frequency.value = 700;
+              var g = ctx.createGain(),
+                peak = i === 0 ? 0.09 : 0.045;
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.linearRampToValueAtTime(peak, t + 4);
+              g.gain.linearRampToValueAtTime(peak * 0.8, t + dur - 1);
+              g.gain.linearRampToValueAtTime(0.0001, t + dur + 5);
+              o.connect(f);
+              f.connect(g);
+              g.connect(bus);
+              o.start(t);
+              o.stop(t + dur + 5.2);
+            });
+          });
+          chordTimer = setTimeout(chord, (dur - 2) * 1000);
+        }
+
+        function bell() {
+          var t = ctx.currentTime;
+          var m = 72 + penta[Math.floor(Math.random() * penta.length)] + (Math.random() < 0.3 ? 12 : 0);
+          var o = ctx.createOscillator();
+          o.type = 'sine';
+          o.frequency.value = mtof(m);
+          var h = ctx.createOscillator();
+          h.type = 'sine';
+          h.frequency.value = mtof(m) * 2;
+          var hg = ctx.createGain();
+          hg.gain.value = 0.25;
+          var g = ctx.createGain();
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(0.07, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 4.5);
+          o.connect(g);
+          h.connect(hg);
+          hg.connect(g);
+          g.connect(bus);
+          g.connect(delay);
+          o.start(t);
+          h.start(t);
+          o.stop(t + 4.6);
+          h.stop(t + 4.6);
+          bellTimer = setTimeout(bell, 3500 + Math.random() * 5000);
+        }
+
+        function schedule() {
+          clearTimeout(chordTimer);
+          clearTimeout(bellTimer);
+          chord();
+          bellTimer = setTimeout(bell, 2500);
+        }
+
+        function ui() {
+          btn.classList.toggle('on', playing);
+          btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+          var l = playing ? 'Pause ambient music' : 'Play ambient music';
+          btn.setAttribute('aria-label', l);
+          btn.title = l;
+        }
+
+        function start() {
+          if (!ctx) setup();
+          playing = true;
+          ctx.resume();
+          var t = ctx.currentTime;
+          master.gain.cancelScheduledValues(t);
+          master.gain.setValueAtTime(master.gain.value, t);
+          master.gain.linearRampToValueAtTime(0.55, t + 3);
+          schedule();
+          ui();
+        }
+
+        function stop() {
+          playing = false;
+          clearTimeout(chordTimer);
+          clearTimeout(bellTimer);
+          var t = ctx.currentTime;
+          master.gain.cancelScheduledValues(t);
+          master.gain.setValueAtTime(master.gain.value, t);
+          master.gain.linearRampToValueAtTime(0, t + 1.5);
+          setTimeout(function() {
+            if (!playing) ctx.suspend()
+          }, 1700);
+          ui();
+        }
+        btn.addEventListener('click', function() {
+          playing ? stop() : start()
+        });
+        document.addEventListener('visibilitychange', function() {
+          if (!ctx || !playing) return;
+          if (document.hidden) {
+            clearTimeout(chordTimer);
+            clearTimeout(bellTimer);
+            ctx.suspend();
+          } else {
+            ctx.resume();
+            schedule();
+          }
+        });
+      })();
+    </script>
+    <script>
+      (function() {
+        var groups = Array.from(document.querySelectorAll('.group'));
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+        function setHeight(section, open, instant) {
+          var list = section.querySelector(':scope > .list');
+          var h = section.querySelector(':scope > h2');
+          if (!list) return;
+          if (h) h.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (instant || reduce) {
+            section.classList.toggle('open', open);
+            list.style.height = open ? 'auto' : '0px';
+            return;
+          }
+          list.style.height = list.getBoundingClientRect().height + 'px';
+          list.offsetHeight;
+          if (open) {
+            section.classList.add('open');
+            list.style.height = list.scrollHeight + 'px';
+            list.addEventListener('transitionend', function done(e) {
+              if (e.propertyName !== 'height') return;
+              list.removeEventListener('transitionend', done);
+              if (section.classList.contains('open')) list.style.height = 'auto';
+            });
+          } else {
+            section.classList.remove('open');
+            requestAnimationFrame(function() {
+              requestAnimationFrame(function() {
+                list.style.height = '0px';
+              });
+            });
+          }
+        }
+        groups.forEach(function(section) {
+          var h = section.querySelector(':scope > h2');
+          var list = section.querySelector(':scope > .list');
+          if (list) list.style.height = section.classList.contains('open') ? 'auto' : '0px';
+          if (!h) return;
+          h.setAttribute('role', 'button');
+          h.setAttribute('tabindex', '0');
+          h.setAttribute('aria-expanded', section.classList.contains('open') ? 'true' : 'false');
+
+          function toggle() {
+            setHeight(section, !section.classList.contains('open'), false)
+          }
+          h.addEventListener('click', toggle);
+          h.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggle();
+            }
+          });
+        });
+        document.getElementById('collapseAll').addEventListener('click', function() {
+          groups.forEach(function(s) {
+            setHeight(s, false, false)
+          });
+        });
+        document.getElementById('expandAll').addEventListener('click', function() {
+          groups.forEach(function(s) {
+            setHeight(s, true, false)
+          });
+        });
+      })();
+    </script>
+  </body>
 </html>
