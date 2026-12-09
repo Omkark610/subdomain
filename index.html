@@ -347,9 +347,10 @@
         font-size: 17px;
         margin: 0 0 6px;
         color: var(--gold);
-        display: flex;
+        display: grid;
+        grid-template-columns: 1fr auto;
         align-items: baseline;
-        gap: 14px
+        gap: 2px 14px
       }
 
       .group h2 {
@@ -359,7 +360,9 @@
 
       .group h2::after {
         content: "+";
-        margin-left: auto;
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
         font-family: var(--sans);
         font-size: 18px;
         font-weight: 500;
@@ -528,6 +531,8 @@
       }
 
       .group h2 small {
+        grid-column: 1 / -1;
+        grid-row: 2;
         font-size: 11px;
         line-height: 1.25;
         white-space: normal;
@@ -779,7 +784,7 @@
           </ul>
         </section>
         <section aria-labelledby="g11" class="group open">
-          <h2 id="g11">10. Play VR / AR / XR <small>8 sites ( Dave VR | Neon Blades VR | Neon Blades AR | Tesla Roadster VR | Burj Khalifa VR | Neon Runner VR | Neon Punch VR | Rock Climber VR )</small></h2>
+          <h2 id="g11">10. Play VR / AR / XR <small>9 sites ( Dave VR | Neon Blades VR | Neon Blades AR | Tesla Roadster VR | Burj Khalifa VR | Neon Runner VR | Neon Punch VR | Rock Climber VR | Love Tetris VR )</small></h2>
           <ul class="list">
             <li><a class="row" href="https://davevr.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Dave VR</span>
                 <p class="desc">Explore the Dave experience in virtual reality.</p><span class="host"><b>davevr</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
@@ -818,6 +823,11 @@
               </a></li>
             <li><a class="row" href="https://rock-climber.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Rock Climber VR</span>
                 <p class="desc">Scale sheer rock faces in a virtual reality climbing adventure.</p><span class="host"><b>rock-climber</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
+                    <path d="M4 12L12 4M5.5 4H12v6.5"></path>
+                  </svg></span>
+              </a></li>
+            <li><a class="row" href="https://love-tetris.omkarkadam.in" rel="noopener" target="_blank"><span class="title">Love Tetris VR</span>
+                <p class="desc">Stack and clear blocks in a love-themed virtual reality Tetris experience.</p><span class="host"><b>love-tetris</b>.omkarkadam.in<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16">
                     <path d="M4 12L12 4M5.5 4H12v6.5"></path>
                   </svg></span>
               </a></li>
